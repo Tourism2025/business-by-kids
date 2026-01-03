@@ -1,0 +1,75 @@
+<body>
+  <h1>Business by Kids</h1>
+
+  <div class="container">
+    <!-- Left: Play area -->
+    <div class="card">
+      <div id="businessSelect">
+        <h2>Choose your business</h2>
+        <div class="btnGrid">
+          <button onclick="selectBusiness('lemonade')" class="primary">Lemonade Stand</button>
+          <button onclick="selectBusiness('book')">Publish a Book</button>
+          <button onclick="selectBusiness('events')">Organize Events</button>
+          <button onclick="selectBusiness('printing')">3D Printing</button>
+          <button onclick="selectBusiness('art')">Sell Art</button>
+        </div>
+        <p class="small" style="margin-top:12px;">
+          Tip: Start simple, reinvest, and keep cash reserves.
+        </p>
+      </div>
+
+      <div id="game" style="display:none;">
+        <div class="cardHeader">
+          <div class="badges">
+            <span class="badge" id="year">Year 1</span>
+            <span class="badge" id="cash">Cash: $100</span>
+            <span class="badge" id="bizName">Business: —</span>
+          </div>
+          <div class="inlineRow">
+            <button id="runYearBtn" class="primary">Run Year</button>
+            <button onclick="location.reload()">Restart</button>
+          </div>
+        </div>
+
+        <div class="kpiGrid">
+          <div class="kpi">
+            <div class="kpiLabel">Last year net</div>
+            <div class="kpiValue" id="lastNet">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpiLabel">Status</div>
+            <div class="kpiValue" id="status">Playing</div>
+          </div>
+        </div>
+
+        <hr />
+
+        <div id="log" class="log"></div>
+      </div>
+    </div>
+
+    <!-- Right: Help / tips -->
+    <div class="card">
+      <h2>Business Tips</h2>
+      <p class="small">
+        The game will teach you while you play. Each choice should have a short tip like:
+      </p>
+      <div class="log">
+        <p>
+          Fixed cost: you pay it even if you sell nothing.<br>
+          Variable cost: you pay it for each item you sell.
+        </p>
+        <p>
+          Break-even: how many items you must sell to cover your costs.
+        </p>
+        <p>
+          Cash reserves: extra money you keep to survive a bad year.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="./game.js"></script>
+</body>
+
+

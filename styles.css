@@ -1,0 +1,134 @@
+console.log("game.js loaded");
+
+let year = 1;
+let cash = 100;
+let currentBusinessKey = null;
+
+// 1) Business definitions (we start with lemonade implemented)
+const businesses = {
+  lemonade: {
+    name: "Lemonade Stand",
+    fixedCost: 20,      // one-time setup
+    variableCost: 1,    // per cup
+    price: 3,           // per cup
+    setupPaid: false
+  },
+
+  // Placeholders (we will implement next)
+  book: { name: "Publish a Book" },
+  events: { name: "Organize Events" },
+  printing: { name: "3D Printing" },
+  art: { name: "Sell Art" }
+};
+
+// 2) Called from buttons in index.html
+function selectBusiness(key) {
+  currentBusinessKey = key;
+
+  document.getElementById("businessSelect").style.display = "none";
+  document.getElementById("game").style.display = "block";
+
+  const b = businesses[key];
+  document.getElementById("log").innerHTML =
+    `<p>You started: <b>${b.name}</b></p>`;
+}
+
+// 3) Main turn button handler
+function runYear() {
+  if (!currentBusinessKey) {
+    alert("Please choose a business first.");
+    return;
+  }
+
+  const result = simulateYear(currentBusinessKey);
+
+  cash += result.netCashChange;
+  year++;
+
+  document.getElementById("year").innerText = "Year " + year;
+  document.getElementById("cash").innerText = "Cash: $" + cash;
+
+  const log = document.getElementById("log");
+  log.innerHTML += `
+    <p>
+      <b>${result.title}</b><br>
+      ${result.details}
+      <br><br>
+      Net change: ${result.netCashChange >= 0 ? "+" : ""}$${result.netCashChange}
+    </p>
+  `;
+}
+
+// 4) Router: choose which business simulation runs
+function simulateYear(key) {
+  switch (key) {
+    case "lemonade":
+      return simulateLemonadeYear();
+    case "book":
+      return simulatePlaceholder("Book publishing is not implemented yet.");
+    case "events":
+      return simulatePlaceholder("Events are not implemented yet.");
+    case "printing":
+      return simulatePlaceholder("3D printing is not implemented yet.");
+    case "art":
+      return simulatePlaceholder("Art sales are not implemented yet.");
+    default:
+      return simulatePlaceholder("Unknown business.");
+  }
+}
+
+// 5) Lemonade simulation (real logic)
+function simulateLemonadeYear() {
+  const b = businesses.lemonade;
+
+  let details = "";
+
+  // Fixed cost once
+  let netChange = 0;
+  if (!b.setupPaid) {
+    netChange -= b.fixedCost;
+    b.setupPaid = true;
+    details += `Setup cost (one-time): -$${b.fixedCost}<br>`;
+  }
+
+  // Stable demand: 20–40 cups
+  const demand = randInt(20, 40);
+
+  const revenue = demand * b.price;
+  const variableCosts = demand * b.variableCost;
+  const profit = revenue - variableCosts;
+
+  netChange += profit;
+
+  details += `Sold: ${demand} cups<br>`;
+  details += `Revenue: $${revenue}<br>`;
+  details += `Costs: -$${variableCosts}<br>`;
+  details += `Profit: $${profit}<br>`;
+
+  return {
+    title: "Lemonade Stand — Year Result",
+    details,
+    netCashChange: netChange
+  };
+}
+
+// 6) Placeholder simulation
+function simulatePlaceholder(message) {
+  return {
+    title: "Not ready yet",
+    details: `${message}<br>(Choose Lemonade for now.)`,
+    netCashChange: 0
+  };
+}
+
+// Utility
+function randInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+// Hook button
+document.addEventListener("DOMContentLoaded", () => {
+  const btn = document.getElementById("runYearBtn");
+  if (btn) btn.addEventListener("click", runYear);
+});
+
